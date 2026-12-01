@@ -1,115 +1,112 @@
-# CIFAR-10 Image Classification using CNN
+# CIFAR-10 Image Classification API
 
-A Deep Learning project that classifies images into 10 different categories using a Convolutional Neural Network (CNN) trained on the CIFAR-10 dataset. The project uses TensorFlow and Keras for model development and supports local model training, image prediction, and API-based inference.
+An image classification project built using **Python, TensorFlow/Keras, OpenCV, and FastAPI**. This project uses a Convolutional Neural Network (CNN) trained on the CIFAR-10 dataset to classify images into 10 different categories.
 
-## Project Overview
+The API accepts an uploaded image, preprocesses it into the format expected by the trained model, and returns the predicted class along with its confidence score.
 
-This project implements a CNN-based image classification system using the CIFAR-10 dataset. The model learns visual patterns from RGB images and predicts which of the ten predefined classes an image belongs to.
+## Features
 
-The project includes:
-- CNN model development using TensorFlow and Keras.
-- Local model training using a Python script.
-- Image preprocessing using OpenCV.
-- Model evaluation on the CIFAR-10 test dataset.
-- Saving the trained model in `.keras` format.
-- Image prediction through a standalone Python script.
-- FastAPI integration for image-upload-based predictions.
+- CNN-based image classification using the CIFAR-10 dataset.
+- FastAPI endpoint for image-based predictions.
+- Image preprocessing using OpenCV and NumPy.
+- Classification across 10 different object categories.
+- Prediction response containing the predicted class and confidence score.
+- Interactive API documentation through Swagger UI and ReDoc.
 
-## Dataset
+## Dataset Information
 
-**CIFAR-10** is a publicly available image classification dataset containing 60,000 color images.
+The CIFAR-10 dataset consists of 60,000 colour images divided into 10 classes.
 
-| Dataset property | Description |
+- 50,000 training images.
+- 10,000 testing images.
+- Image dimensions: 32 × 32 pixels.
+- Number of classes: 10.
+
+### CIFAR-10 Classes
+
+| Class ID | Category |
 |---|---|
-| Total images | 60,000 |
-| Training images | 50,000 |
-| Testing images | 10,000 |
-| Image dimensions | 32 × 32 |
-| Channels | 3 (RGB) |
-| Number of classes | 10 |
-
-### Classification Categories
-
-1. Airplane
-2. Automobile
-3. Bird
-4. Cat
-5. Deer
-6. Dog
-7. Frog
-8. Horse
-9. Ship
-10. Truck
-
-## CNN Architecture
-
-The model uses the following architecture:
-
-| Layer | Configuration |
-|---|---|
-| Conv2D | 32 filters, 3×3, ReLU |
-| MaxPooling2D | 2×2 |
-| Conv2D | 64 filters, 3×3, ReLU |
-| MaxPooling2D | 2×2 |
-| Conv2D | 64 filters, 3×3, ReLU |
-| Flatten | Converts feature maps into a vector |
-| Dense | 128 neurons, ReLU |
-| Dropout | 0.5 |
-| Output Dense | 10 neurons, Softmax |
-
-### Model Configuration
-
-- Optimizer: Adam
-- Loss Function: Categorical Crossentropy
-- Evaluation Metric: Accuracy
-- Epochs: 10
-- Batch Size: 64
-- Validation Split: 20%
-
-## Data Preprocessing
-
-The dataset undergoes the following preprocessing steps:
-
-1. Load CIFAR-10 training and testing datasets.
-2. Convert image pixel values from the range 0–255 to 0–1.
-3. Convert class labels into one-hot encoded vectors.
-4. Pass the processed images to the CNN for training and evaluation.
-
-For external image prediction, OpenCV is used to load images, convert BGR to RGB, resize them to 32×32 pixels, and normalize pixel values.
+| 0 | Airplane |
+| 1 | Automobile |
+| 2 | Bird |
+| 3 | Cat |
+| 4 | Deer |
+| 5 | Dog |
+| 6 | Frog |
+| 7 | Horse |
+| 8 | Ship |
+| 9 | Truck |
 
 ## Project Structure
 
 ```text
-Cifar-10/
-│
-├── models/
-│   └── cifar10_model.keras
-│
-├── train.py
-├── main.py
-├── requirements.txt
-├── README.md
-│
-└── venv/
+ML-Model/
+└── CIFAR-10 Image Classification/
+    │
+    ├── models/
+    │   └── cifar10_model.keras
+    │
+    ├── test_images/
+    │
+    ├── app.py
+    ├── train.py
+    ├── requirements.txt
+    ├── README.md
+    └── .gitignore
 ```
 
-| File / Folder | Purpose |
+*Update the model filename and folder names above if your actual project uses different names.*
+
+## Technologies Used
+
+- **Python** – Main programming language.
+- **TensorFlow / Keras** – CNN model development and training.
+- **FastAPI** – REST API framework.
+- **OpenCV** – Image processing.
+- **NumPy** – Numerical and image array operations.
+- **Uvicorn** – ASGI server.
+- **CIFAR-10** – Image classification dataset.
+
+## Model Architecture
+
+The project uses a Convolutional Neural Network (CNN) for image classification.
+
+CNNs are particularly useful for image recognition because they learn spatial features such as edges, textures, shapes, and object patterns.
+
+The model architecture should be documented here according to the actual layers implemented in `train.py`.
+
+## Training Configuration
+
+| Parameter | Value |
 |---|---|
-| `train.py` | Loads the dataset, builds and trains the CNN, evaluates it, and saves the model. |
-| `main.py` | Implements the FastAPI endpoint for image-upload-based predictions. |
-| `models/` | Stores the trained Keras model. |
-| `requirements.txt` | Contains the project dependencies. |
+| Dataset | CIFAR-10 |
+| Training images | 50,000 |
+| Testing images | 10,000 |
+| Image dimensions | 32 × 32 |
+| Number of classes | 10 |
+| Optimizer | As configured in training script |
+| Loss function | As configured in training script |
+| Epochs | As configured in training script |
+
+The training script loads the CIFAR-10 dataset, preprocesses the images, trains the CNN, evaluates its performance, and saves the trained model.
 
 ## Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the GitHub repository
 
 ```bash
-git clone <https://github.com/dhyeyngohel2468-ui/ML-Model/tree/main/Image%20Recognition%20(CIFAR10)>
-cd Cifar-10
+git clone https://github.com/dhyeyngohel2468-ui/ML-Model.git
 ```
 
-### 2. Create a Virtual Environment
+### 2. Navigate to the CIFAR-10 project directory
+
+```bash
+cd "ML-Model/Image Recognition (CIFAR10)"
+```
+
+Run all the following commands from this project directory.
+
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
@@ -117,98 +114,143 @@ python -m venv venv
 
 Activate it on Windows:
 
-```powershell
-.\venv\Scripts\activate
+```bash
+venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
+On macOS/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Model Training
+## Running the API
 
-Run the following command from the project root:
+Make sure the trained model is available in the `models` directory.
+
+Start the FastAPI application:
+
+```bash
+uvicorn app:app --reload
+```
+
+The API will be available at:
+
+`http://127.0.0.1:8000`
+
+### API Documentation
+
+Once the server is running, open:
+
+- **Swagger UI:** http://127.0.0.1:8000/docs
+- **ReDoc:** http://127.0.0.1:8000/redoc
+
+You can use Swagger UI to upload an image and test the classification endpoint directly from your browser.
+
+## API Endpoints
+
+### 1. Home
+
+| Detail | Value |
+|---|---|
+| Method | `GET` |
+| Endpoint | `/` |
+| Description | Returns the API welcome message. |
+
+### 2. Image Classification
+
+| Detail | Value |
+|---|---|
+| Method | `POST` |
+| Endpoint | `/predict` |
+| Input | Image file |
+| Content type | `multipart/form-data` |
+
+The prediction endpoint accepts an image, preprocesses it, passes it to the trained CNN model, and returns the predicted category and confidence score.
+
+Example cURL request (adjust the endpoint and form field to match `app.py`):
+
+```bash
+curl -X POST "http://127.0.0.1:8000/predict" \
+  -F "file=@test_images/sample.png"
+```
+
+Example response (illustrative):
+
+```json
+{
+  "prediction": "Cat",
+  "confidence": 96.45
+}
+```
+
+Actual response fields and values depend on the implementation and uploaded image.
+
+## Image Preprocessing
+
+The uploaded image must be converted into the input format expected by the trained model.
+
+Typical preprocessing steps for CIFAR-10 include:
+
+1. Read the uploaded image.
+2. Decode the image using OpenCV.
+3. Convert the image into the expected colour format.
+4. Resize the image to 32 × 32 pixels.
+5. Convert pixel values into the expected numerical format.
+6. Normalize the image if required by the model.
+7. Reshape the image to match the model's input dimensions.
+
+The processed image is then passed to the CNN model for classification.
+
+## Training the Model (Optional)
+
+To train the model again, run:
 
 ```bash
 python train.py
 ```
 
-The training script automatically:
+The training script is responsible for:
 
-1. Downloads or loads the CIFAR-10 dataset.
-2. Preprocesses the training and testing images.
-3. Builds the CNN architecture.
-4. Trains the model using the configured parameters.
-5. Evaluates the trained model on the test dataset.
-6. Saves the trained model to:
+- Loading the CIFAR-10 dataset.
+- Preprocessing training and testing images.
+- Building and compiling the CNN.
+- Training the model.
+- Evaluating model performance.
+- Saving the trained model in the models directory.
 
-```text
-models/cifar10_model.keras
-```
+## Requirements
 
-**Note:** Running `train.py` trains the model from scratch and overwrites the existing saved model. The first dataset download requires an internet connection.
+Project dependencies are listed in `requirements.txt`.
 
-
-## FastAPI Integration
-
-The project also provides a FastAPI-based prediction interface.
-
-Start the API:
+Install them using:
 
 ```bash
-uvicorn main:app --reload
+pip install -r requirements.txt
 ```
 
-Open the interactive API documentation:
+## Notes
 
-```text
-http://127.0.0.1:8000/docs
-```
-
-Use the `/predict` endpoint to upload an image and receive its predicted class and confidence score.
-
-## Technologies Used
-
-- **Python** – Core programming language.
-- **TensorFlow & Keras** – CNN development and model training.
-- **NumPy** – Numerical operations and array processing.
-- **OpenCV** – Image loading, color conversion, and resizing.
-- **FastAPI** – REST API for image prediction.
-- **Uvicorn** – ASGI server for running the API.
-- **CIFAR-10** – Image classification dataset.
-
-## Model Performance
-
-The initial Colab-trained model achieved the following results:
-
-| Metric | Result |
-|---|---:|
-| Training Accuracy | 70.35% |
-| Validation Accuracy | 69.20% |
-| Test Accuracy | 68.91% |
-| Test Loss | 0.9026 |
-
-These metrics represent the previously trained Colab model. Results from a new local training run may differ.
-
-## Limitations
-
-- The model is trained on low-resolution 32×32 CIFAR-10 images.
-- Prediction accuracy on arbitrary external images may vary due to differences in image quality, backgrounds, lighting, and image composition.
-- Softmax confidence represents the model's highest output score and is not necessarily a calibrated probability.
-- The current system uses a predefined dataset and does not automatically learn from user corrections.
+- The trained model must be available at the path configured in `app.py`.
+- Run commands from the CIFAR-10 project directory.
+- Input images should be compatible with the preprocessing implemented by the API.
+- Confidence scores represent model prediction probabilities and are not guarantees of correctness.
+- The local `venv/` and `__pycache__/` directories should not be committed to GitHub.
 
 ## Future Improvements
 
-- Improve classification accuracy using data augmentation.
-- Experiment with deeper CNN architectures and Batch Normalization.
-- Generate confusion matrices and detailed classification reports.
-- Improve prediction performance on external images.
-- Explore deployment through a cloud-hosted API.
+- Improve image preprocessing and input validation.
+- Add automated API tests.
+- Deploy the API for public access.
+- Develop a frontend for uploading images.
+- Experiment with deeper CNN architectures and data augmentation.
 
-## Author
+---
 
-**Dhyey Gohel**
-
-B.Tech – Computer Engineering
+**Built with Python, CNN, TensorFlow/Keras, and FastAPI.**
